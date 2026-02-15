@@ -1,0 +1,7 @@
+run_root,augmentation,seed,final_reward,env_step,video_files,model_pt_files
+pack_a_crop_s0_s0,crop,0,35.23111579547741,200000,6,0
+pack_a_crop_s1_s1,crop,1,37.578725638459,200000,0,6
+pack_a_crop_s2_s2,crop,2,794.4476238235948,200000,0,6
+pack_a_crop_s3_s3,crop,3,929.8539547104538,200000,0,6
+pack_a_crop_s4_s4,crop,4,580.69678257087,200000,6,18
+pack_a_translate_s0_s0,translate,0,671.46717660322,200000,0,0

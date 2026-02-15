@@ -1,0 +1,2 @@
+condition,runs,mean_final_reward,std_final_reward,mean_final_env_step,augmentation
+walker_smoke_no_aug,1,23.912493196107576,,4000.0,no_aug

@@ -1,0 +1,6 @@
+{"episode": 0.0, "episode_reward": 16.783827474496803, "eval_time": 9.676777601242065, "mean_episode_reward": 16.783827474496807, "best_episode_reward": 33.471227251260935, "step": 0}
+{"episode": 40.0, "episode_reward": 187.8608934067797, "eval_time": 9.566884279251099, "mean_episode_reward": 187.86089340677972, "best_episode_reward": 361.1710316504878, "step": 20000}
+{"episode": 80.0, "episode_reward": 698.4152304380715, "eval_time": 9.790764808654785, "mean_episode_reward": 698.4152304380715, "best_episode_reward": 782.0344591370499, "step": 40000}
+{"episode": 120.0, "episode_reward": 710.9238994303523, "eval_time": 10.050940752029419, "mean_episode_reward": 710.9238994303523, "best_episode_reward": 857.2680969957611, "step": 60000}
+{"episode": 160.0, "episode_reward": 823.8885293802671, "eval_time": 10.078778505325317, "mean_episode_reward": 823.8885293802672, "best_episode_reward": 875.2032463986109, "step": 80000}
+{"episode": 200.0, "episode_reward": 35.23111579547741, "eval_time": 9.892398357391357, "mean_episode_reward": 35.23111579547741, "best_episode_reward": 81.69700702114567, "step": 100000}

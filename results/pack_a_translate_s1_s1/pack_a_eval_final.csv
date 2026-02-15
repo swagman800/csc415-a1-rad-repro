@@ -1,0 +1,2 @@
+run_id,condition,domain_name,task_name,augmentation,seed,action_repeat,batch_size,eval_key,step,env_step,mean_ep_reward,max_ep_reward,std_ep_reward,npy_file
+walker_rad_translate/walker-walk-02-15-im108-b512-s1-pixel,walker_rad_translate,walker,walk,translate,1,2,512,walker-walk-translate,100000,200000,819.5672477710674,907.5399679596356,60.90008452243375,/root/A1_rad_repro/results/pack_a_translate_s1_s1/walker_rad_translate/walker-walk-02-15-im108-b512-s1-pixel/walker--walk-translate--s1--eval_scores.npy

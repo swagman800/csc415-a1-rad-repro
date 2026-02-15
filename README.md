@@ -1,17 +1,40 @@
 # CSC415 A1 - RAD Focused Reproduction (Walker Walk, Pack A)
 
-## Scope
-- Paper: RAD (Laskin et al. 2020)
-- Environment: DMControl walker_walk
-- Runs:
-  - Pixel SAC + no augmentation
-  - RAD + crop
-  - RAD + translate
-- Budget: 100k environment steps per run, seed=0, eval every 10k, 10 eval episodes
+## Minimal GPU Workflow
+1. Transfer `A1_rad_repro` to your SSH instance.
+2. Setup environment and dependencies.
+3. Run one quick smoke Python script first.
+4. Run full study only after smoke passes.
 
-## Setup on GPU
 ```bash
 cd A1_rad_repro
-chmod +x scripts/setup_gpu.sh scripts/run_pack_a.sh
+chmod +x scripts/setup_gpu.sh
 bash scripts/setup_gpu.sh
-bash scripts/run_pack_a.sh
+source .venv/bin/activate
+python scripts/run_smoke.py
+```
+
+If smoke run succeeds, run full Pack A:
+
+```bash
+source .venv/bin/activate
+python scripts/run_pack_a.py
+```
+
+If you see a PyTorch warning about unsupported `sm_120` (Blackwell), reinstall torch wheels:
+```bash
+source .venv/bin/activate
+pip uninstall -y torch torchvision torchaudio
+pip install --index-url https://download.pytorch.org/whl/cu128 torch torchvision torchaudio
+```
+
+## Expected Artifacts
+- Smoke check:
+  - `results/smoke/smoke_learning_curve.png`
+  - `results/smoke/smoke_eval_summary.csv`
+- `results/pack_a_learning_curves.png`
+- `results/pack_a_final_table.csv`
+- `results/pack_a_final_table.md`
+- `results/pack_a_eval_long.csv`
+- `results/pack_a_eval_final.csv`
+- `results/pack_a_eval_summary.csv`

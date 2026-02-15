@@ -1,0 +1,2 @@
+run_id,condition,domain_name,task_name,augmentation,seed,action_repeat,batch_size,eval_key,step,env_step,mean_ep_reward,max_ep_reward,std_ep_reward,npy_file
+walker_smoke_no_aug/walker-walk-02-14-im84-b128-s0-pixel,walker_smoke_no_aug,walker,walk,no_aug,0,2,128,walker-walk-no_aug,2000,4000,23.912493196107576,24.483621205348914,0.5711280092413382,/root/A1_rad_repro/results/smoke/walker_smoke_no_aug/walker-walk-02-14-im84-b128-s0-pixel/walker--walk-no_aug--s0--eval_scores.npy

@@ -1,0 +1,2 @@
+run_id,condition,domain_name,task_name,augmentation,seed,action_repeat,batch_size,eval_key,step,env_step,mean_ep_reward,max_ep_reward,std_ep_reward,npy_file
+walker-walk-02-14-im84-b512-s0-pixel,walker-walk-02-14-im84-b512-s0-pixel,walker,walk,no_aug,0,2,512,walker-walk-no_aug,80000,160000,92.49068783374629,129.95379887722197,27.019618475246155,C:\Users\naqee\OneDrive\Desktop\CSC415\A1_rad_repro\results\walker_no_aug\walker-walk-02-14-im84-b512-s0-pixel\walker--walk-no_aug--s0--eval_scores.npy

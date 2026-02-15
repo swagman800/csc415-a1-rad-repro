@@ -1,0 +1,2 @@
+condition,augmentation,runs,final_return_mean,final_return_std,final_env_step_mean
+walker_rad_translate,translate,1,671.46717660322,,200000.0

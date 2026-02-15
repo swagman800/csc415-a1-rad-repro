@@ -1,0 +1,2 @@
+condition,runs,mean_final_reward,std_final_reward,mean_final_env_step,augmentation
+walker-walk-02-14-im84-b512-s0-pixel,1,92.49068783374629,,160000.0,no_aug

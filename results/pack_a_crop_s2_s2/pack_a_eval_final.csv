@@ -1,0 +1,2 @@
+run_id,condition,domain_name,task_name,augmentation,seed,action_repeat,batch_size,eval_key,step,env_step,mean_ep_reward,max_ep_reward,std_ep_reward,npy_file
+walker_rad_crop/walker-walk-02-14-im84-b512-s2-pixel,walker_rad_crop,walker,walk,crop,2,2,512,walker-walk-crop,100000,200000,794.4476238235948,943.1422857941689,217.41735693528156,/root/A1_rad_repro/results/pack_a_crop_s2_s2/walker_rad_crop/walker-walk-02-14-im84-b512-s2-pixel/walker--walk-crop--s2--eval_scores.npy

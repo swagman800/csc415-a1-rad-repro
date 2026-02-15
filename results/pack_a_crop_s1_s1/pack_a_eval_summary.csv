@@ -1,0 +1,2 @@
+condition,runs,mean_final_reward,std_final_reward,mean_final_env_step,augmentation
+walker_rad_crop,1,37.578725638459,,200000.0,crop

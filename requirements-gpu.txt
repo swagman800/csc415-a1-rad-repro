@@ -1,6 +1,9 @@
 numpy<2
 gym==0.25.2
-dm-control==1.0.16
+# dm_control 1.0.34 + mujoco 3.3.6 can crash with missing MjModel/MjData fields
+# on some hosts. Pin to a newer compatible pair.
+dm-control==1.0.36
+mujoco==3.4.0
 termcolor==2.4.0
 imageio==2.34.0
 imageio-ffmpeg==0.5.1

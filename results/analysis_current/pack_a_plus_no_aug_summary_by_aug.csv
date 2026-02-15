@@ -1,0 +1,4 @@
+augmentation,runs,mean_final_reward,std_final_reward,min_env_step,max_env_step
+crop,4,449.27785499199626,479.93972964862814,200000,200000
+no_aug,1,92.49068783374628,,160000,160000
+translate,1,671.46717660322,,200000,200000

@@ -1,0 +1,326 @@
+Assignment 1: Paper Review & Code Reproduction
+CSC415: Introduction to Reinforcement Learning
+Student Name:
+Student ID:
+January 28, 2026
+
+Instructions & Submission Guidelines
+• Deliverable Format: This assignment must be submitted as a single **PDF file**.
+• Code Submission: Part II (Code Reproduction) must be Python scripts hosted on
+GitHub.
+– Provide the GitHub link in Section II of the PDF report.
+– Include a README file in your repository with instructions to run the code.
+– Do not submit code files through the portal.
+– Include paper plots, baselines, and experiment descriptions in Section II of the PDF.
+• AI Usage Declaration: You are required to disclose the use of any Generative AI tools
+(e.g., ChatGPT, Claude, GitHub Copilot) in the completion of this assignment.
+– Please refer to the AI Usage Policy in the course syllabus for permissible boundaries.
+– If used, add a distinct section at the end of this document citing the tools used and
+for which specific components.
+• Grading Breakdown: (More details at the end of the document)
+– Part I: Paper Reviews (50 Points)
+– Part II: Code Reproduction (45 Points)
+– Structure, Clarity & Formatting (5 Points)
+• Depth of Analysis: This is a upper-level course. Reviews are expected to go beyond the
+abstract. You must demonstrate understanding of the mathematical derivations (Appendices) and propose novel research improvements.
+
+1
+
+CSC415: Intro to Reinforcement Learning
+
+1
+
+Assignment 1
+
+Part I: Paper Reviews (50 Points)
+
+Instructions: Select 2 papers from the assigned reading list. For each paper, complete the template
+below.
+
+Review 1
+Paper Title: [Insert Title Here]
+Authors: [Insert Authors Here]
+1. Summary of Contributions (Approx. 200-300 words)
+• The Problem: What specific theoretical or practical gap is this paper filling? (e.g.,
+”Vanilla policy gradient suffers from high variance...”)
+• The Core Method: How does it solve it mathematically? (e.g., ”The authors introduce
+a surrogate objective function constrained by...”)
+• The Result: What is the outcome? (e.g., ”This proves monotonic improvement is possible
+and results in SOTA on...”)
+2. Strengths (Detailed Analysis)
+• Point 1 (Theoretical): Discuss a theoretical guarantee or mathematical elegance (e.g.,
+convergence proofs, bias-variance trade-offs).
+• Point 2 (Empirical/Practical): Discuss robustness, stability, or results on benchmarks.
+3. Weaknesses (Critical Critique)
+• Point 1 (Computational Complexity):
+• Point 2 (Sample Efficiency):
+• Point 3 (Implementation Difficulty):
+• Point 4 (Edge Cases):
+4. Proposed Improvements
+Propose concrete, mathematically grounded ways to address the weaknesses identified above.
+• Proposal 1 (Addressing Weakness X):
+• Proposal 2 (Addressing Weakness Y):
+
+Page 2
+
+CSC415: Intro to Reinforcement Learning
+
+Assignment 1
+
+Review 2
+Paper Title: [Insert Title Here]
+Authors: [Insert Authors Here]
+1. Summary of Contributions
+• The Problem:
+• The Core Method:
+• The Result:
+2. Strengths
+• Point 1 (Theoretical):
+• Point 2 (Empirical/Practical):
+3. Weaknesses
+• Point 1:
+• Point 2:
+• Point 3:
+• Point 4:
+4. Proposed Improvements
+• Proposal 1:
+• Proposal 2:
+
+Page 3
+
+CSC415: Intro to Reinforcement Learning
+
+Assignment 1
+
+Appendix: Sample Answer (Reference)
+The following is an example of the expected depth and structure.
+
+Review: Trust Region Policy Optimization
+Paper Title: Trust Region Policy Optimization
+Authors: Schulman et al. (2015)
+1. Summary of Contributions
+• The Problem: Standard Policy Gradient methods (like REINFORCE) are highly sensitive to the step-size parameter. A single large update can push the policy into a region of
+the parameter space with poor performance, causing the gradient signal to vanish and the
+agent to ”forget” what it has learned.
+• The Core Method: The authors introduce Trust Region Policy Optimization
+(TRPO). They prove that monotonic improvement is guaranteed if the KL-Divergence
+between the old and new policy is bounded. They formulate this as a constrained optimization problem: maximize the surrogate objective subject to a ”Trust Region” constraint
+(D̄KL ≤ δ). They solve this using the Conjugate Gradient algorithm to approximate
+the vector-product of the inverse Fisher Information Matrix (Natural Gradient) without
+explicitly storing the Hessian.
+• The Result: TRPO demonstrates robust performance on continuous control tasks (MuJoCo) and Atari, significantly outperforming vanilla policy gradients and providing a stable, monotonic learning curve.
+2. Strengths
+• Theoretical Guarantee of Monotonic Improvement: The paper derives a lower
+max (π, π̃). This removes
+bound on the expected policy improvement η(π̃) ≥ Lπ (π̃) − C · DKL
+the ”black box” nature of tuning learning rates. By proving that optimizing the surrogate objective (minus the penalty) guarantees a true increase in expected return, TRPO
+provides a stability guarantee that is rare in Deep RL.
+• Invariance to Reparameterization: TRPO defines the step size based on the change
+in the policy distribution (via KL divergence) rather than the change in neural network
+parameters (Euclidean distance). This makes the algorithm invariant to how the policy
+is parameterized, solving the ”vanishing gradient” issues common in standard SGD when
+the parameter space curvature varies wildly.
+3. Weaknesses
+• Computational Complexity (Second-Order Optimization): TRPO requires calculating the Hessian-vector product to approximate the Fisher Information Matrix. While
+Conjugate Gradient (CG) avoids inverting the full Hessian, the iterative CG steps combined with the line search (checking the constraint violation) add significant wall-clock
+time per update. It scales poorly (O(N ) per CG iteration) as the network size increases.
+• Sample Inefficiency (On-Policy Nature): TRPO is strictly on-policy. The mathematical derivation relies on the assumption that samples are drawn from the current policy
+πθold . This means the agent must discard all collected experience after every gradient
+
+Page 4
+
+CSC415: Intro to Reinforcement Learning
+
+Assignment 1
+
+step. It cannot utilize an Experience Replay buffer, making it orders of magnitude less
+sample-efficient than off-policy methods like DQN or SAC.
+• Incompatibility with Parameter Sharing & Noise: The method assumes a standard
+Gaussian or Categorical policy output. If the architecture involves parameter sharing between the Policy and Value networks (common in A2C/PPO), the KL constraint becomes
+difficult to define because the value function updates affect the policy parameters. Additionally, architectures using Dropout or parameter-space noise make estimating the Fisher
+Information Matrix intractable.
+• Complexity of Implementation: Implementing the Conjugate Gradient solver and
+the backtracking line search manually is error-prone. It cannot use standard optimizers
+(Adam/RMSProp) provided by PyTorch/TensorFlow, which raises the barrier to entry for
+research extensions.
+4. Proposed Improvements
+• Improvement 1: First-Order Approximation. The primary bottleneck is the Conjugate Gradient calculation for the constrained optimization. We can approximate the
+Trust Region behavior using only first-order gradients (standard SGD/Adam) by converting the hard constraint into a penalty or a clipped objective. Instead of solving
+max L(θ) s.t. D̄KL ≤ δ, we could optimize a clipped surrogate objective: LCLIP (θ) =
+Et [min(rt (θ)At , clip(rt (θ), 1 − ϵ, 1 + ϵ)At )], where rt (θ) is the probability ratio. This essentially performs ”soft” trust region updates by ignoring gradients that push the policy too
+far from the old policy, allowing the use of standard optimizers and significantly speeding
+up training. (Note: This conceptually leads to PPO).
+• Improvement 2: Off-Policy Trust Region. TRPO discards data immediately. We
+need to reuse past data while respecting the trust region. I propose implementing an ActorCritic with Experience Replay using Trust Regions. We can store transitions in a replay
+buffer. When sampling old data, the distribution of the data πold will differ significantly
+from the current policy πcurr . We can use Importance Sampling with truncation to correct
+for this bias, modifying the TRPO objective to include a truncated importance weight
+π
+ρ = min( πold
+, c) to prevent exploding variance. This allows the algorithm to train on
+historical data, improving sample efficiency while the Trust Region constraint prevents
+the policy from diverging.
+
+Page 5
+
+CSC415: Intro to Reinforcement Learning
+
+2
+
+Assignment 1
+
+Part II: Code Reproduction (45 Points)
+
+Guidelines (Remove in the submission):
+• Main Results (10 Points): Reproduce the primary results of the selected paper.
+• Ablation Study (10 Points): Reproduce one ablation study with different parameters.
+• Analysis (15 Points): Analyze discrepancies and interpret ablation results.
+• Code (10 Points): GitHub with a README.
+
+Selected Paper: [Insert Paper Title]
+Link to GitHub Repository: INSERT_LINK_HERE
+
+1. Implementation Details
+Describe the environment, network architecture, and hyperparameters. List libraries used (e.g.,
+PyTorch, Gymnasium).
+
+2. Ablation Study Description
+Identify the specific ablation or parameter modified (e.g., learning rate, network depth, reward
+scaling). State the hypothesis.
+
+3. Results & Analysis
+Compare the reproduction results with the original paper and the ablation study.
+Figure 1: Left: Reproduction vs. Original Baseline. Right: Ablation Study Results.
+• Main Results Analysis:
+• Ablation Analysis:
+
+AI Usage Declaration
+List any Generative AI tools used in this assignment and their specific application (e.g., ”Used
+ChatGPT to debug PyTorch tensor shape errors”). If no AI was used, state ”None”.
+
+Page 6
+
+Appendix: Grading Rubric (Remove in final submission. For your reference)
+This table outlines the evaluation criteria for Assignment 1. Numerical equivalents are approximate; final grading is based on instructor assessment.
+Component
+
+Needs Improvement
+(<60%)
+
+Proficient
+(60-80%)
+
+Excellent
+(80-100%)
+
+PART I: PAPER REVIEWS (50 Points)
+Summary of
+Contributions
+(15 pts)
+
+Summary is vague, factually incorrect, or
+merely restates the abstract. Fails to identify the theoretical gap or specific method.
+
+Summary is accurate but purely descriptive. Identifies the ”what” but misses the
+mathematical ”how”.
+
+Summary concisely articulates the theoretical gap and the core mathematical innovation (e.g., specific objective function,
+proofs).
+
+Strengths
+Analysis
+(10 pts)
+
+Fails to identify strengths or provides only
+generic praise (e.g., ”good performance”)
+without evidence.
+
+Lists valid strengths mentioned in the paper but adds little independent insight or
+justification.
+
+Insightful analysis distinguishing between
+theoretical guarantees (e.g., convergence)
+and empirical robustness.
+
+Weaknesses
+& Critique
+(15 pts)
+
+Fails to identify limitations, or critiques are
+factually incorrect. No mention of edge
+cases.
+
+Identifies valid but generic weaknesses (e.g.,
+”slow training”, ”complex math”) without
+structural depth.
+
+Identifies structural/theoretical limitations
+(e.g., ”incompatible with Dropout”, ”biased estimator”). Discusses edge cases.
+
+Proposed
+Improvements
+(10 pts)
+
+No improvements proposed, or proposals
+are irrelevant/trivial (e.g., ”train longer”).
+
+Proposals are relevant but lack detail or
+mathematical grounding (e.g., ”use a better optimizer”).
+
+Proposals are novel, specific, and mathematically grounded solutions to the identified weaknesses.
+
+PART II: CODE REPRODUCTION (45 Points)
+Implementation
+Correctness
+(15 pts)
+
+Code fails to run or contains major logic errors (e.g., wrong loss function) that prevent
+learning.
+
+Code runs and logic is mostly correct. Minor deviations exist (e.g., buffer size) but
+do not break the algorithm.
+
+Code faithfully reproduces the algorithm’s
+logic (updates, clipping, targets) exactly as
+described in the paper.
+
+Results &
+Analysis
+(15 pts)
+
+Missing plots, unlabelled axes, or no comparison to the original paper’s results.
+
+Plots present. Comparison is brief. Discrepancies are acknowledged but not explained.
+
+Valid learning curves. detailed comparison
+with original results. Analysis explains discrepancies (e.g., compute limits, seeds).
+
+Code Quality
+& Style
+(15 pts)
+
+Code is messy, uncommented, or missing
+dependencies. Hard to read or debug.
+
+Code is functional but lacks comments or
+modularity (”spaghetti code”).
+
+Code is professional, modular, wellcommented, and includes a clear README
+or requirements list.
+
+GENERAL (5 Points)
+Structure &
+Formatting
+(5 pts)
+
+Fails to follow template. Multiple files submitted. Notebook link broken.
+
+Follows template but has minor formatting
+inconsistencies or typo errors.
+
+Perfectly formatted PDF. Clean LaTeX
+compilation. Clear headings and professional tone.
+
+Score
+
+
