@@ -4,4 +4,7 @@ pack_a_crop_s1_s1,crop,1,37.578725638459,200000,0,6
 pack_a_crop_s2_s2,crop,2,794.4476238235948,200000,0,6
 pack_a_crop_s3_s3,crop,3,929.8539547104538,200000,0,6
 pack_a_crop_s4_s4,crop,4,580.69678257087,200000,6,18
+walker_no_aug_standalone,no_aug,0,92.49068783374629,160000,5,0
 pack_a_translate_s0_s0,translate,0,671.46717660322,200000,0,0
+pack_a_translate_s1_s1,translate,1,819.5672477710674,200000,6,6
+pack_a_translate_s2_s2,translate,2,809.7860763886595,200000,6,18

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build Part-II main figure:
-Left: reproduction vs original baseline
+Left: reproduction vs original baseline (with no-aug reference)
 Right: ablation study results
 """
 
@@ -53,13 +53,13 @@ def main() -> None:
     curve_df = pd.read_csv(args.curve_csv)
     final_df = pd.read_csv(args.final_csv)
 
-    curve_df = curve_df[curve_df["augmentation"] == "crop"].copy()
-    if curve_df.empty:
+    curve_df = curve_df[curve_df["augmentation"].isin(["crop", "no_aug"])].copy()
+    if curve_df[curve_df["augmentation"] == "crop"].empty:
         raise SystemExit("No crop rows found in curve CSV.")
 
-    final_df = final_df[final_df["augmentation"].isin(["crop", "translate"])].copy()
+    final_df = final_df[final_df["augmentation"].isin(["no_aug", "crop", "translate"])].copy()
     if final_df.empty:
-        raise SystemExit("No crop/translate rows found in final CSV.")
+        raise SystemExit("No no_aug/crop/translate rows found in final CSV.")
 
     agg = (
         final_df.groupby("augmentation", as_index=False)
@@ -84,18 +84,35 @@ def main() -> None:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.4, 5.8))
 
-    # ---- Left panel: reproduction vs paper baseline
-    curve_df = curve_df.sort_values("env_step")
-    x = curve_df["env_step"]
-    y = curve_df["mean_reward"]
-    s = curve_df["std_reward"].fillna(0.0)
-    n_crop = int(curve_df["n"].max()) if "n" in curve_df.columns else int(
+    # ---- Left panel: reproduction vs paper baseline + no-aug reference
+    x_col = "step" if "step" in curve_df.columns else "env_step"
+    crop_df = curve_df[curve_df["augmentation"] == "crop"].sort_values(x_col)
+    x = crop_df[x_col]
+    y = crop_df["mean_reward"]
+    s = crop_df["std_reward"].fillna(0.0)
+    n_crop = int(crop_df["n"].max()) if "n" in crop_df.columns else int(
         (final_df["augmentation"] == "crop").sum()
     )
 
     ax1.plot(x, y, color="#1f77b4", linewidth=2.8, marker="o", markersize=5, label=f"Our RAD-crop mean (n={n_crop})")
     if n_crop > 1:
         ax1.fill_between(x, y - s, y + s, color="#1f77b4", alpha=0.18)
+
+    no_aug_df = curve_df[curve_df["augmentation"] == "no_aug"].sort_values(x_col)
+    if not no_aug_df.empty:
+        n_no_aug = int(no_aug_df["n"].max()) if "n" in no_aug_df.columns else int(
+            (final_df["augmentation"] == "no_aug").sum()
+        )
+        ax1.plot(
+            no_aug_df[x_col],
+            no_aug_df["mean_reward"],
+            color="#7f7f7f",
+            linewidth=2.0,
+            marker="s",
+            markersize=4.5,
+            linestyle="--",
+            label=f"No-aug baseline (n={n_no_aug})",
+        )
     ax1.axhline(
         args.paper_baseline,
         color="black",
@@ -104,16 +121,17 @@ def main() -> None:
         label=f"Paper baseline @100k: {args.paper_baseline:.0f}",
     )
     ax1.set_title("Reproduction vs. Original Baseline")
-    ax1.set_xlabel("Environment Steps")
+    ax1.set_xlabel("Train Steps")
     ax1.set_ylabel("Mean Evaluation Return")
+    ax1.set_xlim(0, int(crop_df[x_col].max()))
     ax1.legend(loc="upper left", frameon=True)
     ax1.xaxis.set_major_formatter(
         FuncFormatter(lambda v, pos: f"{int(v/1000)}k" if v >= 1000 else str(int(v)))
     )
 
     # ---- Right panel: ablation bars + seed points
-    order = ["crop", "translate"]
-    colors = {"crop": "#1f77b4", "translate": "#2ca02c"}
+    order = ["no_aug", "crop", "translate"]
+    colors = {"no_aug": "#7f7f7f", "crop": "#1f77b4", "translate": "#2ca02c"}
     xpos = np.arange(len(order))
 
     means = []
@@ -162,7 +180,7 @@ def main() -> None:
 
     ax2.set_xticks(xpos)
     ax2.set_xticklabels(labels)
-    ax2.set_ylabel("Final Mean Evaluation Return @100k")
+    ax2.set_ylabel("Final Mean Evaluation Return (last checkpoint)")
     ax2.set_title("Ablation Study Results")
     ax2.set_ylim(bottom=0)
 
@@ -174,4 +192,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
