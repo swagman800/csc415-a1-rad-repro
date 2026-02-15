@@ -14,7 +14,7 @@ source .venv/bin/activate
 python scripts/run_smoke.py
 ```
 
-If smoke run succeeds, run full Pack A:
+If smoke run succeeds, run full Pack A (Expected 3-4 hours to run on an RTX PRO 6000):
 
 ```bash
 source .venv/bin/activate
